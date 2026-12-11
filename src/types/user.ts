@@ -6,10 +6,21 @@ export type UserRoleType = 'USER' | 'ADMIN'
 export interface AvatarConfig {
   bg: string
   skin: string
-  hair: 'short' | 'medium' | 'none'
+  hair: 'short' | 'medium' | 'curly' | 'spiky' | 'bun' | 'none'
+  hairColor?: string
+  faceShape?: 'oval' | 'round' | 'square'
+  eyes?: 'classic' | 'sparkle' | 'focused' | 'happy'
+  eyebrows?: 'classic' | 'arched' | 'bold' | 'relaxed'
+  mouth?: 'smile' | 'confident' | 'neutral' | 'surprised'
+  facialHair?: 'none' | 'stubble' | 'goatee' | 'mustache'
+  freckles?: boolean
   shirt: string
   accessory: 'none' | 'glasses'
   jerseyId?: string | null
+  shopAccessoryId?: string | null
+  petId?: string | null
+  frameId?: string | null
+  titleId?: string | null
 }
 
 export interface ClassGroupRecord {

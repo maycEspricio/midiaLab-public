@@ -17,10 +17,17 @@ import { useProfile, useTheme } from '@/hooks'
 import {
   AVATAR_ACCESSORY_OPTIONS,
   AVATAR_BG_OPTIONS,
+  AVATAR_EYEBROW_OPTIONS,
+  AVATAR_EYE_OPTIONS,
+  AVATAR_FACE_SHAPE_OPTIONS,
+  AVATAR_FACIAL_HAIR_OPTIONS,
+  AVATAR_HAIR_COLOR_OPTIONS,
   AVATAR_HAIR_OPTIONS,
+  AVATAR_MOUTH_OPTIONS,
   AVATAR_SHIRT_OPTIONS,
   AVATAR_SKIN_OPTIONS,
 } from '@/lib/avatar'
+import { getTitleById } from '@/lib/shop'
 
 export function ProfileView() {
   useTheme()
@@ -114,6 +121,17 @@ export function ProfileView() {
                     @{nickname.trim()}
                   </p>
                 )}
+                {(() => {
+                  const title = getTitleById(avatar.titleId)
+                  return title ? (
+                    <span
+                      className="mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                      style={{ backgroundColor: title.badgeColor || '#141413' }}
+                    >
+                      {title.name}
+                    </span>
+                  ) : null
+                })()}
                 <p className="mt-1 text-xs text-[#5A5852] dark:text-[#A19F98]">
                   {profile.email}
                 </p>
@@ -248,7 +266,7 @@ export function ProfileView() {
                 </div>
               </div>
 
-              {/* Hair (3 options) & Accessory (2 options) */}
+              {/* Hair Style & Hair Color */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <div className="mb-2 text-xs font-semibold">Cabelo</div>
@@ -273,17 +291,68 @@ export function ProfileView() {
                 </div>
 
                 <div>
-                  <div className="mb-2 text-xs font-semibold">Acessório</div>
+                  <div className="mb-2 text-xs font-semibold">Cor do cabelo / barba</div>
                   <div className="flex flex-wrap gap-2">
-                    {AVATAR_ACCESSORY_OPTIONS.map((opt) => (
+                    {AVATAR_HAIR_COLOR_OPTIONS.map((opt) => (
                       <button
                         key={opt.id}
                         type="button"
                         onClick={() =>
-                          setAvatar((a) => ({ ...a, accessory: opt.id }))
+                          setAvatar((a) => ({ ...a, hairColor: opt.id }))
+                        }
+                        className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          (avatar.hairColor || '#1E1C1A') === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: opt.id }}
+                        />
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Face Shape & Eyes */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Formato do rosto</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_FACE_SHAPE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({ ...a, faceShape: opt.id }))
                         }
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                          avatar.accessory === opt.id
+                          (avatar.faceShape || 'oval') === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Olhos</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_EYE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({ ...a, eyes: opt.id }))
+                        }
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          (avatar.eyes || 'classic') === opt.id
                             ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
                             : 'border-[#E2DFD7] dark:border-[#2C2C28]'
                         }`}
@@ -295,19 +364,141 @@ export function ProfileView() {
                 </div>
               </div>
 
-              {/* Shirt (4 options) */}
+              {/* Eyebrows & Mouth */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Sobrancelhas</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_EYEBROW_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({ ...a, eyebrows: opt.id }))
+                        }
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          (avatar.eyebrows || 'classic') === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Expressão / Boca</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_MOUTH_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({ ...a, mouth: opt.id }))
+                        }
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          (avatar.mouth || 'smile') === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Facial Hair & Freckles / Basic Accessory */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Barba / Bigode</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_FACIAL_HAIR_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({ ...a, facialHair: opt.id }))
+                        }
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          (avatar.facialHair || 'none') === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 text-xs font-semibold">Detalhes & Óculos</div>
+                  <div className="flex flex-wrap gap-2">
+                    {AVATAR_ACCESSORY_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAvatar((a) => ({
+                            ...a,
+                            accessory: opt.id,
+                            shopAccessoryId: null,
+                          }))
+                        }
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          !avatar.shopAccessoryId && avatar.accessory === opt.id
+                            ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                            : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAvatar((a) => ({ ...a, freckles: !a.freckles }))
+                      }
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                        avatar.freckles
+                          ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
+                          : 'border-[#E2DFD7] dark:border-[#2C2C28]'
+                      }`}
+                    >
+                      Sardas {avatar.freckles ? '✓' : ''}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Shirt (6 options) */}
               <div>
-                <div className="mb-2 text-xs font-semibold">Camiseta</div>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold">Camiseta</span>
+                  {avatar.jerseyId && (
+                    <span className="text-[11px] font-medium text-[#5A5852] dark:text-[#A19F98]">
+                      Camisa da loja equipada — clique em uma cor para trocar
+                    </span>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {AVATAR_SHIRT_OPTIONS.map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() =>
-                        setAvatar((a) => ({ ...a, shirt: opt.id }))
+                        setAvatar((a) => ({
+                          ...a,
+                          shirt: opt.id,
+                          jerseyId: null,
+                        }))
                       }
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                        avatar.shirt === opt.id
+                        !avatar.jerseyId && avatar.shirt === opt.id
                           ? 'border-[#D9381E] bg-[#D9381E]/8 dark:border-[#EE4B2B]'
                           : 'border-[#E2DFD7] dark:border-[#2C2C28]'
                       }`}
@@ -322,10 +513,18 @@ export function ProfileView() {
                 </div>
               </div>
 
-              <p className="rounded-lg border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 py-2.5 text-[11px] text-[#5A5852] dark:border-[#2C2C28] dark:bg-[#111110] dark:text-[#A19F98]">
-                Opções iniciais limitadas. Novos estilos, molduras e acessórios
-                poderão ser adquiridos futuramente na Loja com seus pontos ($).
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 py-2.5 text-[11px] text-[#5A5852] dark:border-[#2C2C28] dark:bg-[#111110] dark:text-[#A19F98]">
+                <span>
+                  Quer camisas, acessórios exclusivos, pets, molduras e títulos
+                  para o Ranking?
+                </span>
+                <Link
+                  href="/loja"
+                  className="font-semibold text-[#D9381E] underline hover:opacity-80 dark:text-[#EE4B2B]"
+                >
+                  Ir para a Loja →
+                </Link>
+              </div>
 
               {error && (
                 <ErrorBoundaryView

@@ -16,6 +16,7 @@ export const recordScoreSchema = z.object({
     .min(1, 'Dados inválidos.'),
   scorePercent: z.coerce.number().min(0).max(100).default(0),
   coinsEarned: z.number('Dados inválidos.'),
+  avgResponseRatio: z.coerce.number().min(0).max(1).optional(),
 })
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>

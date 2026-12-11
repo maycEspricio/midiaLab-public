@@ -28,6 +28,7 @@ export class ProfileService {
     gameId: GameId
     scorePercent: number
     coinsEarned: number
+    avgResponseRatio?: number
   }): Promise<{ saved: boolean; coins?: number }> {
     return httpClient.post('/api/profile/score', payload)
   }

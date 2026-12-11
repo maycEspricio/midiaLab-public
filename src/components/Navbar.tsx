@@ -8,6 +8,7 @@ import {
   ShieldCheckIcon,
   ShoppingBagIcon,
   SunIcon,
+  TrophyIcon,
   UserIcon,
 } from '@heroicons/react/24/outline'
 import { AvatarPreview } from './profile/AvatarPreview'
@@ -76,16 +77,26 @@ export function Navbar({
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {!inGame && isAuthenticated && (
-            <button
-              type="button"
-              onClick={onOpenShop}
-              title="Loja"
-              aria-label="Abrir loja"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E2DFD7] bg-white text-xs font-medium text-[#141413] transition hover:border-[#141413]/30 active:scale-[0.98] dark:border-[#2C2C28] dark:bg-[#191917] dark:text-[#F4F3EE] dark:hover:border-[#5A5852] sm:h-10 sm:w-auto sm:px-3"
-            >
-              <ShoppingBagIcon className="h-4 w-4 shrink-0 text-[#5A5852] dark:text-[#A19F98]" />
-              <span className="hidden sm:inline">Loja</span>
-            </button>
+            <>
+              <Link
+                href="/ranking"
+                title="Ranking"
+                aria-label="Abrir ranking"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E2DFD7] bg-white text-xs font-medium text-[#141413] transition hover:border-[#141413]/30 active:scale-[0.98] dark:border-[#2C2C28] dark:bg-[#191917] dark:text-[#F4F3EE] dark:hover:border-[#5A5852] sm:h-10 sm:w-auto sm:px-3"
+              >
+                <TrophyIcon className="h-4 w-4 shrink-0 text-[#B45309] dark:text-[#E8A317]" />
+                <span className="hidden sm:inline">Ranking</span>
+              </Link>
+              <Link
+                href="/loja"
+                title="Loja"
+                aria-label="Abrir loja"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E2DFD7] bg-white text-xs font-medium text-[#141413] transition hover:border-[#141413]/30 active:scale-[0.98] dark:border-[#2C2C28] dark:bg-[#191917] dark:text-[#F4F3EE] dark:hover:border-[#5A5852] sm:h-10 sm:w-auto sm:px-3"
+              >
+                <ShoppingBagIcon className="h-4 w-4 shrink-0 text-[#5A5852] dark:text-[#A19F98]" />
+                <span className="hidden sm:inline">Loja</span>
+              </Link>
+            </>
           )}
 
           {isAuthenticated && (
