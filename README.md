@@ -8,8 +8,8 @@ A aplicação combina **controle de liberação por turma e janela de horário**
 
 ## Documentação (Páginas HTML)
 
-- **[Documentação do Usuário (Aluno / Participante)](https://maycespricio.github.io/midiaLab-public/docs/usuario.html)** — Guia passo a passo de acesso, login (incluindo verificação em duas etapas), como funcionam as turmas e janelas de liberação, sistema de créditos (`$`), personalização de avatar e loja.
-- **[Documentação do Desenvolvedor](https://maycespricio.github.io/midiaLab-public/docs/desenvolvedor.html)** — Arquitetura em camadas, stack técnica, estrutura de pastas, modelagem de banco (Prisma/PostgreSQL), rotas de API, autenticação/2FA, organização por Componente Curricular e variáveis de ambiente.
+- **[Documentação do Usuário (Aluno / Participante)](https://docs.midialab.app.br/docs/usuario.html)** — Guia passo a passo de acesso, login (incluindo verificação em duas etapas), como funcionam as turmas e janelas de liberação, sistema de créditos (`$`), personalização de avatar e loja.
+- **[Documentação do Desenvolvedor](https://docs.midialab.app.br/docs/desenvolvedor.html)** — Arquitetura em camadas, stack técnica, estrutura de pastas, modelagem de banco (Prisma/PostgreSQL), rotas de API, autenticação/2FA, organização por Componente Curricular e variáveis de ambiente.
 
 
 ## Para que Serve a Aplicação
