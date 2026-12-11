@@ -63,10 +63,22 @@ flowchart TB
 
 ### Stack Tecnológica
 
+<p>
+  <img src="https://img.shields.io/badge/Next.js_15-141413?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white" alt="Zod" />
+  <img src="https://img.shields.io/badge/Prisma_6-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma 6" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Auth.js_v5-141413?style=for-the-badge&logo=auth0&logoColor=white" alt="Auth.js v5" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
+
 - **Frontend:** Next.js `15.x` (App Router), React `19`, TypeScript `5.7`, Tailwind CSS `4`, Heroicons.
-- **Backend / APIs:** Next.js Route Handlers (`src/app/api/*`) com validação de sessão e controle de papel (`USER` / `ADMIN`).
+- **Backend / APIs:** Next.js Route Handlers (`src/app/api/*`) em arquitetura MVC + POO com validação **Zod**.
 - **Autenticação:** NextAuth `v5` (Auth.js) com suporte a credenciais (`bcryptjs`), Google OAuth e verificação em duas etapas (2FA) via e-mail (`nodemailer`).
-- **Banco de Dados:** PostgreSQL gerenciado via Prisma ORM (`ClassGroup`, `User`, `Account`, `TwoFactorToken`, `GameSchedule`, `Exercise`, `GameSession`, `ShopPurchase`).
+- **Banco de Dados:** PostgreSQL gerenciado via Prisma ORM.
 - **Segurança:** Cabeçalhos HTTP endurecidos (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` e `HSTS` em produção) e controle de acesso por papel (`USER` / `ADMIN`) com 2FA.
 
 ### Estrutura Lógica do Projeto
