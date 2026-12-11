@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --surface-ground: #F7F6F2;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #EFEDE6;
+    --ink-primary: #141413;
+    --ink-secondary: #5A5852;
+    --line-subtle: #E2DFD7;
+    --accent-signal: #D9381E;
+    --accent-signal-hover: #BF2E17;
+  }
+
+  .dark {
+    --surface-ground: #111110;
+    --surface-card: #191917;
+    --surface-subtle: #22221F;
+    --ink-primary: #F4F3EE;
+    --ink-secondary: #A19F98;
+    --line-subtle: #2C2C28;
+    --accent-signal: #EE4B2B;
+    --accent-signal-hover: #FF5D3D;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-ground);
+    color: var(--ink-primary);
+    caret-color: var(--accent-signal);
+  }
+
+  button,
+  [role='button'] {
+    user-select: none;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='color']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: #D9381E;
+    color: #FFFFFF;
+  }
+
+  .dark ::selection {
+    background-color: #EE4B2B;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbars matching studio palette */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface-ground);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-subtle);
+    border-radius: 9999px;
+    border: 2px solid var(--surface-ground);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-secondary);
+  }
+}
+
+/* Precision calibration slider (neutral track so it never spoils the visual illusion) */
+input[type='range'].calibration-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E2DFD7;
+  border: 1px solid #D4D0C5;
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type='range'].calibration-slider {
+  background: #282824;
+  border: 1px solid #3A3A34;
+}
+
+input[type='range'].calibration-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #D9381E;
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.22);
+  cursor: grab;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark input[type='range'].calibration-slider::-webkit-slider-thumb {
+  background: #F4F3EE;
+  border-color: #EE4B2B;
+}
+
+input[type='range'].calibration-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type='range'].calibration-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.03);
+}
+
+input[type='range'].calibration-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #D9381E;
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.22);
+  cursor: grab;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type='range'].calibration-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

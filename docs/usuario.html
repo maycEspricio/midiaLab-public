@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MídiaLab — Documentação do Usuário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --card: #FFFFFF;
+      --subtle: #EFEDE6;
+      --ink: #141413;
+      --muted: #5A5852;
+      --border: #E2DFD7;
+      --accent: #D9381E;
+      --accent-soft: rgba(217, 56, 30, 0.1);
+      --ok: #15803D;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --warn: #B45309;
+      --warn-soft: rgba(217, 119, 6, 0.14);
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.12);
+    }
+
+    html.dark {
+      --bg: #111110;
+      --card: #191917;
+      --subtle: #22221F;
+      --ink: #F4F3EE;
+      --muted: #A19F98;
+      --border: #2C2C28;
+      --accent: #EE4B2B;
+      --accent-soft: rgba(238, 75, 43, 0.15);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.88em;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 4.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 0.65rem 0.5rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .toc a {
+      display: block;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      background: var(--subtle);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .hero {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      margin: 0.65rem 0 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .status-open { background: var(--ok-soft); color: var(--ok); }
+    .status-sched { background: var(--warn-soft); color: var(--warn); }
+    .status-lock { background: var(--danger-soft); color: var(--danger); }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .game-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--subtle);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    summary::after {
+      content: '+';
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details[open] summary::after { content: '−'; }
+    details p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand font-display" href="#visao-geral">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MídiaLab</span>
+        <span class="badge badge-accent">Guia do Usuário</span>
+      </a>
+      <nav class="nav-actions" aria-label="Navegação entre documentações">
+        <a class="btn" href="https://github.com/maycEspricio/midiaLab-public">Repositório</a>
+        <a class="btn" href="./desenvolvedor.html">Doc. Desenvolvedor</a>
+        <button class="btn" type="button" id="themeToggle" aria-label="Alternar tema">
+          Alternar tema
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Índice da documentação">
+      <p class="sidebar-title">Nesta página</p>
+      <ul class="toc">
+        <li><a href="#visao-geral">1. O que é o MídiaLab</a></li>
+        <li><a href="#acesso">2. Como criar conta e entrar</a></li>
+        <li><a href="#turmas">3. Turmas e liberações</a></li>
+        <li><a href="#jogos">4. Como funcionam os jogos</a></li>
+        <li><a href="#economia">5. Créditos ($) e Loja</a></li>
+        <li><a href="#perfil">6. Perfil e Avatar</a></li>
+        <li><a href="#faq">7. Dúvidas frequentes</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <header class="hero" id="visao-geral">
+        <span class="badge">Manual do Participante / Aluno</span>
+        <h1>Bem-vindo ao MídiaLab</h1>
+        <p>
+          O <strong>MídiaLab</strong> é o ambiente prático de jogos dos cursos de
+          <strong>Multimídia</strong> e <strong>Desenvolvimento de Sistemas</strong>.
+          Aqui você pratica conteúdos técnicos em rodadas interativas, acumula
+          créditos (<code class="mono">$</code>) conforme sua precisão e
+          personaliza o seu personagem.
+        </p>
+      </header>
+
+      <section id="acesso">
+        <h2>2. Como criar conta e entrar</h2>
+        <p>
+          Por segurança pedagógica, os jogos só ficam visíveis após você entrar com
+          sua conta. O acesso é feito pela tela <code>/login</code>.
+        </p>
+
+        <ol class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Acesse a plataforma e clique em "Entrar na plataforma".</strong><br />
+              Se for seu primeiro acesso, use a opção de cadastro com seu nome,
+              e-mail e senha (ou entre com sua conta Google, caso o botão esteja
+              habilitado na instituição).
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Confirme o código de verificação em duas etapas (2FA).</strong><br />
+              Quando a verificação por e-mail estiver ativa, um código numérico
+              temporário será enviado para o seu e-mail cadastrado. Digite o código
+              na tela para concluir o login.
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <strong>Aguarde a vinculação à sua turma.</strong><br />
+              Seu professor associa sua conta à turma correta (por exemplo,
+              <em>Multimídia 2026 — Manhã</em>). Assim que vinculado, os jogos
+              liberados para sua turma aparecem automaticamente no Hub inicial.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="turmas">
+        <h2>3. Turmas e janelas de liberação</h2>
+        <p>
+          Cada atividade é liberada pelo professor por <strong>turma</strong> e por
+          <strong>data e horário</strong>. No Hub inicial, cada jogo exibe um
+          indicador em tempo real:
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="status-pill status-open">Liberado agora</span>
+            <p style="margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted);">
+              O jogo está aberto para sua turma. Um contador regressivo mostra
+              quanto tempo resta até o fechamento da janela.
+            </p>
+          </div>
+          <div class="card">
+            <span class="status-pill status-sched">Agendado</span>
+            <p style="margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted);">
+              A atividade já tem data e hora marcadas, mas ainda não iniciou.
+              Quando chegar o horário, ela libera automaticamente.
+            </p>
+          </div>
+          <div class="card">
+            <span class="status-pill status-lock">Bloqueado / Encerrado</span>
+            <p style="margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted);">
+              O prazo terminou ou a atividade está aguardando liberação manual do
+              professor em sala.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="jogos">
+        <h2>4. Como funcionam os jogos</h2>
+        <p>
+          As atividades práticas são liberadas dentro do Hub conforme o
+          <strong>Curso</strong> (<strong>Multimídia</strong> ou
+          <strong>Desenvolvimento de Sistemas</strong>) e o
+          <strong>Componente Curricular</strong> trabalhado em sala de aula.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.4rem;">Rodadas sorteadas</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              A cada partida, o sistema sorteia rodadas diferentes do banco de
+              exercícios da atividade, evitando repetição entre tentativas.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.4rem;">Feedback imediato</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              Ao responder cada rodada, você visualiza imediatamente o seu
+              desempenho e explicações técnicas para reforçar o aprendizado.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.4rem;">Multiplicador por dificuldade</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              Cada atividade possui um multiplicador de créditos (<code class="mono">$</code>)
+              proporcional à sua complexidade, exibido no cartão do jogo quando
+              liberado.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="economia">
+        <h2>5. Créditos (<code class="mono">$</code>) e Loja de Itens</h2>
+        <div class="card">
+          <p style="margin-top: 0;">
+            Ao concluir cada partida, sua pontuação percentual é convertida em
+            <strong>créditos (<code class="mono">$</code>)</strong>. Atividades
+            com maior complexidade possuem <strong>multiplicadores mais altos</strong>
+            de recompensa.
+          </p>
+          <p style="margin-bottom: 0;">
+            Com os créditos acumulados, você pode abrir a <strong>Loja</strong> para
+            adquirir itens colecionáveis e equipá-los no seu personagem pela tela
+            de perfil.
+          </p>
+        </div>
+      </section>
+
+      <section id="perfil">
+        <h2>6. Perfil e Personalização de Avatar</h2>
+        <p>
+          Na página <code>/perfil</code> (acessível clicando no seu nome/avatar no
+          topo da tela), você pode:
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Identidade</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              Definir seu apelido de exibição, conferir sua turma atual, saldo de
+              créditos (<code class="mono">$</code>), total de partidas jogadas e
+              melhor precisão alcançada.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Visual do Personagem</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              Customizar cor de fundo, tom de pele, estilo de cabelo, cor da
+              camiseta, acessórios (como óculos) e equipar camisas compradas na
+              loja.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>7. Dúvidas frequentes</h2>
+
+        <details>
+          <summary>Por que não consigo ver ou abrir um jogo?</summary>
+          <p>
+            Verifique se você está logado e se já foi associado a uma turma. Caso
+            o jogo apareça como <strong>Bloqueado</strong> ou
+            <strong>Agendado</strong>, aguarde o horário definido pelo professor
+            para a sua turma.
+          </p>
+        </details>
+
+        <details>
+          <summary>Não recebi o código de verificação (2FA) no e-mail.</summary>
+          <p>
+            Confira a caixa de spam/lixo eletrônico e aguarde até 1 minuto antes de
+            solicitar um novo código. Se o problema continuar, confirme com o
+            professor se o seu e-mail cadastrado está correto.
+          </p>
+        </details>
+
+        <details>
+          <summary>Posso jogar no celular ou tablet?</summary>
+          <p>
+            Sim! A interface do MídiaLab é responsiva e funciona em desktops,
+            notebooks, tablets e smartphones.
+          </p>
+        </details>
+
+        <details>
+          <summary>Como alternar entre modo claro e modo escuro?</summary>
+          <p>
+            Use o botão de sol/lua na barra superior do MídiaLab. Sua preferência
+            fica salva automaticamente no navegador.
+          </p>
+        </details>
+      </section>
+
+      <footer>
+        <span>MídiaLab — Documentação do Usuário Comum</span>
+        <span>
+          <a href="https://github.com/maycEspricio/midiaLab-public">Voltar ao Repositório</a> •
+          <a href="./desenvolvedor.html">Ir para Documentação do Desenvolvedor</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const key = 'midialab_docs_theme';
+      const root = document.documentElement;
+      const saved = localStorage.getItem(key);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.classList.add('dark');
+      }
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          localStorage.setItem(key, isDark ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

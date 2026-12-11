@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MídiaLab — Documentação do Desenvolvedor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --card: #FFFFFF;
+      --subtle: #EFEDE6;
+      --ink: #141413;
+      --muted: #5A5852;
+      --border: #E2DFD7;
+      --accent: #D9381E;
+      --accent-soft: rgba(217, 56, 30, 0.1);
+      --code-bg: #181817;
+      --code-ink: #F4F3EE;
+      --ok: #15803D;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+    }
+
+    html.dark {
+      --bg: #111110;
+      --card: #191917;
+      --subtle: #22221F;
+      --ink: #F4F3EE;
+      --muted: #A19F98;
+      --border: #2C2C28;
+      --accent: #EE4B2B;
+      --accent-soft: rgba(238, 75, 43, 0.15);
+      --code-bg: #0B0B0A;
+      --code-ink: #F4F3EE;
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    code {
+      font-size: 0.85em;
+      background: var(--subtle);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 4.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 0.65rem 0.5rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .toc a {
+      display: block;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      background: var(--subtle);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      margin: 0.65rem 0 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .arch-layer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .arch-layer-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--subtle);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .method {
+      display: inline-block;
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand font-display" href="#arquitetura">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MídiaLab</span>
+        <span class="badge badge-accent">Doc. Desenvolvedor</span>
+      </a>
+      <nav class="nav-actions" aria-label="Navegação entre documentações">
+        <a class="btn" href="https://github.com/maycEspricio/midiaLab-public">Repositório</a>
+        <a class="btn" href="./usuario.html">Guia do Usuário</a>
+        <button class="btn" type="button" id="themeToggle" aria-label="Alternar tema">
+          Alternar tema
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Índice técnico">
+      <p class="sidebar-title">Referência Técnica</p>
+      <ul class="toc">
+        <li><a href="#arquitetura">1. Arquitetura e Stack</a></li>
+        <li><a href="#estrutura">2. Estrutura de Pastas</a></li>
+        <li><a href="#banco">3. Modelo de Dados (Prisma)</a></li>
+        <li><a href="#apis">4. Rotas de API</a></li>
+        <li><a href="#componentes">5. Componentes Curriculares</a></li>
+        <li><a href="#setup">6. Setup Local e Scripts</a></li>
+        <li><a href="#seguranca">7. Segurança</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <span class="badge mono">Next.js 15 • React 19 • Prisma 6 • PostgreSQL</span>
+        <h1>Documentação do Desenvolvedor</h1>
+        <p>
+          Referência arquitetural e operacional do <strong>MídiaLab</strong>:
+          camadas da aplicação, modelagem relacional, APIs autenticadas,
+          extensão do catálogo por Componente Curricular e boas práticas de
+          segurança.
+        </p>
+      </header>
+
+      <section id="arquitetura">
+        <h2>1. Arquitetura e Stack</h2>
+        <p>
+          A aplicação segue uma arquitetura <strong>MVC com POO</strong> no
+          Next.js App Router: os Route Handlers (<code>src/app/api/**/route.ts</code>)
+          atuam como controllers finos, delegando validação para
+          <code>schemas/</code> (Zod), domínio para <code>models/</code>,
+          persistência para <code>repositories/</code> (Prisma) e tratamento
+          padronizado de erros 400/500 para <code>errors/</code> e
+          <code>middlewares/</code>. No front-end, <code>services/</code> e
+          <code>hooks/</code> consomem a API de forma tipada.
+        </p>
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">Camada 1 — Apresentação (React 19 + Tailwind CSS 4)</div>
+          <div class="pill-row">
+            <span class="pill">Hub (<code>/</code>)</span>
+            <span class="pill">Módulo de Jogos Interativos (privado)</span>
+            <span class="pill">Login &amp; 2FA (<code>/login</code>)</span>
+            <span class="pill">Perfil &amp; Avatar (<code>/perfil</code>)</span>
+            <span class="pill">Painel Admin (<code>/admin</code>)</span>
+          </div>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">Camada 2 — Aplicação e Regras de Domínio (Route Handlers)</div>
+          <div class="pill-row">
+            <span class="pill">NextAuth v5 (JWT/Sessão + RBAC)</span>
+            <span class="pill">Avaliação de Janelas de Horário</span>
+            <span class="pill">Créditos &amp; Loja de Itens</span>
+            <span class="pill">Validação de 2FA (SMTP/Nodemailer)</span>
+          </div>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">Camada 3 — Persistência e Integrações</div>
+          <div class="pill-row">
+            <span class="pill">PostgreSQL + Prisma ORM 6</span>
+            <span class="pill">Google OAuth (Opcional)</span>
+            <span class="pill">SMTP TLS/SSL</span>
+            <span class="pill">GitHub Actions (CI &amp; Release)</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="estrutura">
+        <h2>2. Estrutura de Pastas</h2>
+        <pre><code>midialab/
+├── prisma/
+│   └── schema.prisma              # Modelagem PostgreSQL (8 tabelas + enum UserRole)
+├── src/
+│   ├── app/
+│   │   ├── page.tsx               # Entrada principal (CromaHubApp)
+│   │   ├── login/page.tsx         # Autenticação + 2FA
+│   │   ├── perfil/page.tsx        # Perfil, avatar e estatísticas
+│   │   ├── admin/page.tsx         # Central Administrativa (role ADMIN)
+│   │   ├── error.tsx              # Boundary global de erros 500
+│   │   ├── not-found.tsx          # Página 404 personalizada
+│   │   └── api/                   # Route Handlers atuando como Controllers MVC
+│   ├── models/                    # Entidades POO com regras de domínio e DTOs
+│   ├── repositories/              # Acesso a dados isolado via Prisma ORM
+│   ├── schemas/                   # Validação de payloads com Zod
+│   ├── middlewares/               # Auth, RBAC, validação Zod e middleware de erro 400/500
+│   ├── errors/                    # Hierarquia POO (AppError, ApiClientError, ErrorBoundaryView)
+│   ├── services/                  # Clientes HTTP tipados (exclusivo para o front-end)
+│   ├── hooks/                     # Hooks React (useAuthFlow, useProfile, useShop, useUserSchedules, useErrorState, useTheme, useLiveClock)
+│   ├── types/                     # Contratos TypeScript e DTOs (api, game, user)
+│   ├── components/
+│   │   ├── admin/AdminDashboard.tsx
+│   │   ├── profile/               # ProfileView e AvatarPreview
+│   │   └── auth/                  # AuthProvider e LoginView
+│   ├── lib/                       # prisma.ts, shop.ts, avatar.ts, mailer.ts, password.ts
+│   └── utils/                     # color.ts, schedule.ts, session.ts, storage.ts
+├── docs/                          # Documentações HTML (usuário e desenvolvedor)
+└── .github/
+    └── workflows/                 # ci.yml (validação de build e tipagem)</code></pre>
+      </section>
+
+      <section id="banco">
+        <h2>3. Modelo de Dados (Prisma / PostgreSQL)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Finalidade</th>
+                <th>Principais Relações / Restrições</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ClassGroup</code></td>
+                <td>Representa uma turma (nome, código único, descrição).</td>
+                <td>1:N com <code>User</code> e <code>GameSchedule</code>.</td>
+              </tr>
+              <tr>
+                <td><code>User</code></td>
+                <td>Conta de aluno ou administrador (<code>USER</code> / <code>ADMIN</code>), saldo <code>coins</code>, <code>avatarConfig</code> (JSON) e flag <code>active</code>.</td>
+                <td>Pertence opcionalmente a <code>ClassGroup</code>; 1:N com <code>GameSession</code> e <code>ShopPurchase</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Account</code></td>
+                <td>Vínculo de provedores OAuth (NextAuth Adapter).</td>
+                <td>Chave única <code>(provider, providerAccountId)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>TwoFactorToken</code></td>
+                <td>Códigos 2FA temporários com hash, expiração e controle de tentativas.</td>
+                <td>Cascata com <code>User</code>; índice em <code>(userId, expiresAt)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>GameSchedule</code></td>
+                <td>Janela de liberação (<code>enabled</code>, <code>forceLocked</code>, <code>startAt</code>, <code>endAt</code>, <code>roundsPerSession</code>).</td>
+                <td>Chave única <code>(gameId, classGroupId)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Exercise</code></td>
+                <td>Exercícios dinâmicos opcionais persistidos em JSON.</td>
+                <td>Índice em <code>(gameId, active)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>GameSession</code></td>
+                <td>Histórico de partidas concluídas (<code>scorePercent</code>, <code>coinsEarned</code>).</td>
+                <td>Índice em <code>(gameId, completedAt)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>ShopPurchase</code></td>
+                <td>Registro de compras de itens realizadas na loja.</td>
+                <td>Chave única <code>(userId, itemId)</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="apis">
+        <h2>4. Rotas de API (Route Handlers)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Endpoint</th>
+                <th>Métodos</th>
+                <th>Acesso</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/api/auth/[...nextauth]</code></td>
+                <td><span class="method">GET/POST</span></td>
+                <td>Público</td>
+                <td>Fluxo de sessão, login e callback do NextAuth v5.</td>
+              </tr>
+              <tr>
+                <td><code>/api/auth/register</code></td>
+                <td><span class="method">POST</span></td>
+                <td>Público</td>
+                <td>Cadastro de novo usuário com hash <code>bcryptjs</code>.</td>
+              </tr>
+              <tr>
+                <td><code>/api/auth/2fa/request</code></td>
+                <td><span class="method">POST</span></td>
+                <td>Público</td>
+                <td>Gera e envia código temporário 2FA via SMTP.</td>
+              </tr>
+              <tr>
+                <td><code>/api/schedules</code></td>
+                <td><span class="method">GET</span></td>
+                <td>Autenticado</td>
+                <td>Retorna janelas de liberação efetivas para a turma do usuário.</td>
+              </tr>
+              <tr>
+                <td><code>/api/profile</code> e <code>/score</code></td>
+                <td><span class="method">GET/PATCH/POST</span></td>
+                <td>Autenticado</td>
+                <td>Consulta/edição de perfil, avatar e registro de pontuação + créditos.</td>
+              </tr>
+              <tr>
+                <td><code>/api/shop</code></td>
+                <td><span class="method">GET/POST</span></td>
+                <td>Autenticado</td>
+                <td>Lista itens da loja e processa compra com débito de créditos.</td>
+              </tr>
+              <tr>
+                <td><code>/api/admin/classes</code> (+ <code>/[id]</code>)</td>
+                <td><span class="method">GET/POST/PATCH/DEL</span></td>
+                <td>ADMIN</td>
+                <td>CRUD completo de turmas.</td>
+              </tr>
+              <tr>
+                <td><code>/api/admin/users</code></td>
+                <td><span class="method">GET/POST/PATCH</span></td>
+                <td>ADMIN</td>
+                <td>Listagem, pré-cadastro, troca de turma e ativação/desativação.</td>
+              </tr>
+              <tr>
+                <td><code>/api/admin/schedules</code></td>
+                <td><span class="method">GET/PUT</span></td>
+                <td>ADMIN</td>
+                <td>Consulta e atualização de janelas de agendamento por turma/jogo.</td>
+              </tr>
+              <tr>
+                <td><code>/api/health/db</code></td>
+                <td><span class="method">GET</span></td>
+                <td>Autenticado</td>
+                <td>Verifica conectividade com o PostgreSQL (modo online vs. fallback local).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="componentes">
+        <h2>5. Organização por Componente Curricular</h2>
+        <p>
+          O catálogo de atividades é estruturado por <strong>Curso</strong>
+          (Multimídia e Desenvolvimento de Sistemas) e
+          <strong>Componente Curricular</strong>, permitindo escalar a plataforma
+          para diversas disciplinas sem perder clareza operacional.
+        </p>
+        <p>
+          Para cadastrar um novo componente curricular e vincular novos jogos,
+          adicione a entrada em <code>CURRICULUM_COMPONENTS</code> e defina
+          <code>componentId</code> em cada item de <code>GAME_CATALOG</code>. O
+          painel <code>AdminDashboard</code> agrupa, filtra e cria botões de
+          liberação em lote automaticamente.
+        </p>
+      </section>
+
+      <section id="setup">
+        <h2>6. Setup Local e Scripts NPM</h2>
+        <p>
+          Requisitos: <strong>Node.js 22+</strong> e instância
+          <strong>PostgreSQL</strong> (ou uso em modo fallback local). Copie
+          <code>.env.example</code> para <code>.env</code> e configure as
+          variáveis de banco, <code>AUTH_SECRET</code> e SMTP.
+        </p>
+        <pre><code># 1. Instalar dependências
+npm ci
+
+# 2. Gerar Prisma Client e sincronizar schema
+npm run db:generate
+npm run db:push
+
+# 3. Rodar em desenvolvimento
+npm run dev
+
+# 4. Validar tipagem e build de produção
+npx tsc --noEmit
+npm run build</code></pre>
+      </section>
+
+      <section id="seguranca">
+        <h2>7. Segurança</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="font-size: 1rem;">Cabeçalhos HTTP</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              Definidos em <code>next.config.ts</code>: <code>X-Frame-Options</code>,
+              <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>,
+              <code>Permissions-Policy</code> e <code>HSTS</code> em produção.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1rem;">Autenticação &amp; 2FA</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              Senhas protegidas com <code>bcryptjs</code>, tokens 2FA temporários
+              armazenados com hash e limite de tentativas via
+              <code>TwoFactorToken</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1rem;">Controle de Acesso (RBAC)</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              Separação entre papéis <code>USER</code> e <code>ADMIN</code> nas
+              rotas <code>/api/admin/*</code> e controle de liberação de jogos
+              por turma e janela de horário.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>MídiaLab — Documentação do Desenvolvedor</span>
+        <span>
+          <a href="https://github.com/maycEspricio/midiaLab-public">Voltar ao Repositório</a> •
+          <a href="./usuario.html">Ir para Guia do Usuário</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const key = 'midialab_docs_theme';
+      const root = document.documentElement;
+      const saved = localStorage.getItem(key);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.classList.add('dark');
+      }
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          localStorage.setItem(key, isDark ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

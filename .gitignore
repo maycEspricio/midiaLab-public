@@ -1,0 +1,40 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production / Build
+/build
+/dist
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Local HTTPS certificates
+/certificates
+*.pem
+*.key
+*.crt
+
+# Logs & Debug
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / IDE / Agent scratch
+.DS_Store
+Thumbs.db
+/.agents/
+/skills-lock.json
+/.taste-skill
+/shots
+/.public-export-preview/
